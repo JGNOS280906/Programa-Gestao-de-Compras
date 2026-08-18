@@ -51,9 +51,9 @@ public class RecapApp extends JFrame {
     }
 
     public RecapApp() {
-        super("Recap - Gestão de Suprimentos (Cloud Sync)");
+        super("Recap - Gestão de Suprimentos");
 
-        String pastaBase = obterCaminhoOneDrive();
+        String pastaBase = obterCaminhoDados();
         ARQ_PROD = pastaBase + "produtos.dat";
         ARQ_FORN = pastaBase + "fornecedores.dat";
         ARQ_COMP = pastaBase + "compras.dat";
@@ -62,7 +62,7 @@ public class RecapApp extends JFrame {
         configurarInterface();
     }
 
-    private String obterCaminhoOneDrive() {
+    private String obterCaminhoDados() {
         return caminhoDados.obterPastaBase();
     }
 
@@ -1018,7 +1018,7 @@ public class RecapApp extends JFrame {
         try {
             repositorioDados.salvar(lista, arquivo);
         } catch (PersistenciaException e) {
-            JOptionPane.showMessageDialog(this, "Erro ao gravar no OneDrive: " + e.getMessage());
+            JOptionPane.showMessageDialog(this, "Erro ao gravar os dados: " + e.getMessage());
         }
     }
 
